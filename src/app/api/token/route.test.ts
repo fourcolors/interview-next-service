@@ -1,19 +1,17 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { NextRequest } from 'next/server';
-
-// Mock the env module before importing the route
-vi.mock('@/lib/env', () => ({
-  env: {
-    LIVEKIT_API_KEY: 'test-api-key',
-    LIVEKIT_API_SECRET: 'test-api-secret',
-    LIVEKIT_URL: 'ws://localhost:7880',
-    OPENAI_API_KEY: undefined,
-  },
-}));
-
 import { GET } from './route';
 
 describe('GET /api/token', () => {
+  beforeEach(() => {
+    vi.stubEnv('LIVEKIT_API_KEY', 'test-api-key');
+    vi.stubEnv('LIVEKIT_API_SECRET', 'test-api-secret');
+    vi.stubEnv('LIVEKIT_URL', 'ws://localhost:7880');
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
 
   it('should return a token when room and username are provided', async () => {
     const url = new URL('http://localhost:3000/api/token?room=test-room&username=test-user');
