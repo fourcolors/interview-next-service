@@ -77,7 +77,10 @@ export async function GET(req: NextRequest) {
   }
 
   const at = new AccessToken(apiKey, apiSecret, { identity: username });
-  at.addGrant(LIVEKIT_TOKEN_GRANTS);
+  at.addGrant({
+    ...LIVEKIT_TOKEN_GRANTS,
+    room: room,
+  });
 
   return NextResponse.json(
     { token: await at.toJwt() },
