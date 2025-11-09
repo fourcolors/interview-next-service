@@ -5,7 +5,7 @@
 
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Save, Mic } from "lucide-react";
@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { createPrompt } from "./actions";
-import { APP_ROUTES, TIMEOUTS } from "@/lib/constants";
+import { APP_ROUTES } from "@/lib/constants";
 
 interface PromptFormProps {
   initialPrompt: string;
@@ -23,7 +23,6 @@ export function PromptForm({ initialPrompt }: PromptFormProps) {
   const router = useRouter();
   const [prompt, setPrompt] = useState(initialPrompt);
   const [savedPrompt, setSavedPrompt] = useState(initialPrompt);
-  const [isPending, startTransition] = useTransition();
   const [saveStatus, setSaveStatus] = useState<"idle" | "success" | "error">(
     "idle",
   );
@@ -35,18 +34,15 @@ export function PromptForm({ initialPrompt }: PromptFormProps) {
 
     setSaveStatus("idle");
 
-    startTransition(async () => {
-      try {
-        await createPrompt(prompt);
-        setSaveStatus("success");
-        setSavedPrompt(prompt);
-        router.refresh();
-        setTimeout(() => setSaveStatus("idle"), TIMEOUTS.SAVE_STATUS_RESET);
-      } catch (error) {
-        console.error("Error saving prompt:", error);
-        setSaveStatus("error");
-      }
-    });
+    try {
+      await createPrompt(prompt);
+      setSaveStatus("success");
+      setSavedPrompt(prompt);
+      router.refresh();
+    } catch (error) {
+      console.error("Error saving prompt:", error);
+      setSaveStatus("error");
+    }
   };
 
   return (
@@ -100,11 +96,11 @@ export function PromptForm({ initialPrompt }: PromptFormProps) {
         <div className="flex items-center gap-4">
           <Button
             onClick={handleSave}
-            disabled={isPending || !prompt.trim() || !hasChanged}
+            disabled={!prompt.trim() || !hasChanged}
             className="cursor-pointer disabled:cursor-not-allowed group"
           >
             <Save className="h-4 w-4 mr-2" />
-            {isPending ? "Saving..." : "Save Prompt"}
+            Save Prompt
           </Button>
 
           <Link

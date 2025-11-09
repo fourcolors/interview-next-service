@@ -12,7 +12,6 @@
  * - LIVEKIT_DEFAULTS: Default values for LiveKit integration
  * - LIVEKIT_TOKEN_GRANTS: Permission configuration for LiveKit tokens
  * - ERROR_MESSAGES: Standardized error messages
- * - TIMEOUTS: Time duration constants
  * - STORAGE_DEFAULTS: Storage configuration and defaults
  * - DEFAULT_VALUES: Application-level defaults
  * - NEXT_CONFIG: Next.js configuration constants
@@ -184,23 +183,6 @@ export const ERROR_MESSAGES = {
   CREATE_PROMPT_ERROR: 'Failed to create prompt',
   LOAD_PROMPT_ERROR: 'Error loading prompt:',
   SAVE_PROMPT_ERROR: 'Error saving prompt:',
-} as const;
-
-// =============================================================================
-// TIMEOUTS & DURATIONS
-// =============================================================================
-
-/**
- * Time duration constants in milliseconds.
- *
- * Centralizing timeout values makes it easier to tune UX timing across
- * the application and ensures consistency.
- *
- * @example
- * setTimeout(() => setSaveStatus(null), TIMEOUTS.SAVE_STATUS_RESET)
- */
-export const TIMEOUTS = {
-  SAVE_STATUS_RESET: 3000,
 } as const;
 
 // =============================================================================
