@@ -45,71 +45,93 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Subtle earth tone palette - Light mode */
+  /* Nearly neutral with just a hint of warmth */
+  --background: oklch(0.99 0.002 65);
+  --foreground: oklch(0.20 0.008 55);
+  /* Cards - barely perceptible warmth */
+  --card: oklch(1 0.001 70);
+  --card-foreground: oklch(0.20 0.008 55);
+  --popover: oklch(1 0.001 70);
+  --popover-foreground: oklch(0.20 0.008 55);
+  /* Primary - Subtle warm gray-brown */
+  --primary: oklch(0.25 0.015 55);
+  --primary-foreground: oklch(0.98 0.002 65);
+  /* Secondary - Very light warm gray */
+  --secondary: oklch(0.94 0.008 65);
+  --secondary-foreground: oklch(0.25 0.015 55);
+  /* Muted - Hint of sage */
+  --muted: oklch(0.95 0.005 125);
+  --muted-foreground: oklch(0.50 0.012 120);
+  /* Accent - Very subtle terracotta */
+  --accent: oklch(0.94 0.012 40);
+  --accent-foreground: oklch(0.25 0.018 40);
+  /* Destructive - Muted red with warmth */
+  --destructive: oklch(0.55 0.15 25);
+  /* Borders - Barely warm gray */
+  --border: oklch(0.90 0.005 60);
+  --input: oklch(0.92 0.005 60);
+  --ring: oklch(0.50 0.015 55);
+  /* Chart colors - More subtle earth tones */
+  --chart-1: oklch(0.65 0.08 35);   /* Subtle terracotta */
+  --chart-2: oklch(0.60 0.06 120);  /* Muted sage */
+  --chart-3: oklch(0.55 0.08 55);   /* Warm neutral */
+  --chart-4: oklch(0.72 0.06 80);   /* Light ochre */
+  --chart-5: oklch(0.50 0.05 150);  /* Muted green */
+  /* Sidebar - Nearly neutral warm */
+  --sidebar: oklch(0.98 0.002 65);
+  --sidebar-foreground: oklch(0.25 0.008 55);
+  --sidebar-primary: oklch(0.25 0.015 55);
+  --sidebar-primary-foreground: oklch(0.98 0.002 65);
+  --sidebar-accent: oklch(0.94 0.008 65);
+  --sidebar-accent-foreground: oklch(0.25 0.015 55);
+  --sidebar-border: oklch(0.90 0.005 60);
+  --sidebar-ring: oklch(0.50 0.015 55);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Subtle earth tone palette - Dark mode */
+  /* Nearly neutral dark with hint of warmth */
+  --background: oklch(0.16 0.005 50);
+  --foreground: oklch(0.96 0.002 70);
+  /* Cards - barely warmer than background */
+  --card: oklch(0.20 0.005 50);
+  --card-foreground: oklch(0.96 0.002 70);
+  --popover: oklch(0.20 0.005 50);
+  --popover-foreground: oklch(0.96 0.002 70);
+  /* Primary - Light with subtle warmth */
+  --primary: oklch(0.88 0.015 50);
+  --primary-foreground: oklch(0.20 0.008 55);
+  /* Secondary - Subtle warm mid-tone */
+  --secondary: oklch(0.28 0.008 55);
+  --secondary-foreground: oklch(0.96 0.002 70);
+  /* Muted - Hint of cool sage */
+  --muted: oklch(0.28 0.005 120);
+  --muted-foreground: oklch(0.68 0.008 125);
+  /* Accent - Very subtle terracotta */
+  --accent: oklch(0.32 0.018 35);
+  --accent-foreground: oklch(0.96 0.005 40);
+  /* Destructive - Muted red */
+  --destructive: oklch(0.60 0.13 25);
+  /* Borders - Subtle warm with transparency */
+  --border: oklch(0.96 0.002 65 / 10%);
+  --input: oklch(0.96 0.002 65 / 15%);
+  --ring: oklch(0.60 0.015 55);
+  /* Chart colors - Subtle earth tones for dark mode */
+  --chart-1: oklch(0.58 0.08 35);   /* Muted terracotta */
+  --chart-2: oklch(0.55 0.06 125);  /* Muted sage */
+  --chart-3: oklch(0.68 0.06 55);   /* Warm neutral */
+  --chart-4: oklch(0.65 0.06 80);   /* Subtle ochre */
+  --chart-5: oklch(0.48 0.05 145);  /* Muted green */
+  /* Sidebar - Nearly neutral dark */
+  --sidebar: oklch(0.20 0.005 50);
+  --sidebar-foreground: oklch(0.96 0.002 70);
+  --sidebar-primary: oklch(0.88 0.015 50);
+  --sidebar-primary-foreground: oklch(0.20 0.008 55);
+  --sidebar-accent: oklch(0.28 0.008 55);
+  --sidebar-accent-foreground: oklch(0.96 0.002 70);
+  --sidebar-border: oklch(0.96 0.002 65 / 10%);
+  --sidebar-ring: oklch(0.60 0.015 55);
 }
 
 @layer base {

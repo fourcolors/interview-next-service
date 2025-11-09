@@ -25,6 +25,7 @@
  * - Auto-reset status: Success message disappears after timeout
  * - Form validation: Save disabled for empty or unchanged prompts
  * - Router integration: Refreshes page data after save
+ * - Back navigation: Arrow button to return to home page
  *
  * Dependencies:
  * - createPrompt - Server action for saving prompt
@@ -37,6 +38,8 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { ArrowLeft, Save, Mic } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -96,8 +99,19 @@ export function PromptForm({ initialPrompt }: PromptFormProps) {
   };
 
   return (
-    <div className="min-h-screen bg-background py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto">
+    <div className="min-h-screen bg-background flex items-center justify-center px-4 sm:px-6 lg:px-8">
+      <div className="max-w-3xl w-full mx-auto space-y-6 py-12">
+        <div className="flex items-center gap-3">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => router.push(APP_ROUTES.HOME)}
+            className="hover:bg-muted/50 transition-colors"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </Button>
+        </div>
+
         <Card>
           <CardHeader>
             <CardTitle className="text-3xl">
@@ -117,8 +131,7 @@ export function PromptForm({ initialPrompt }: PromptFormProps) {
                 id="prompt"
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
-                rows={12}
-                className="font-mono text-sm"
+                className="font-mono text-sm h-96 resize-none"
                 placeholder="Enter your interview questions or prompts here..."
               />
               <div className="flex items-center justify-between">
@@ -130,37 +143,47 @@ export function PromptForm({ initialPrompt }: PromptFormProps) {
                 )}
               </div>
             </div>
-
-            <div className="flex items-center gap-4">
-              <Button
-                onClick={handleSave}
-                disabled={isPending || !prompt.trim() || !hasChanged}
-              >
-                {isPending ? "Saving..." : "Save Prompt"}
-              </Button>
-
-              <Button
-                variant="outline"
-                onClick={() => router.push(APP_ROUTES.CALL)}
-                disabled={!savedPrompt}
-              >
-                Test Interview
-              </Button>
-
-              {saveStatus === "success" && (
-                <span className="text-green-600 text-sm font-medium">
-                  ✓ Saved successfully
-                </span>
-              )}
-
-              {saveStatus === "error" && (
-                <span className="text-destructive text-sm font-medium">
-                  ✗ Failed to save
-                </span>
-              )}
-            </div>
           </CardContent>
         </Card>
+
+        <div className="flex items-center gap-4">
+          <Button
+            onClick={handleSave}
+            disabled={isPending || !prompt.trim() || !hasChanged}
+            className="cursor-pointer disabled:cursor-not-allowed"
+          >
+            <Save className="h-4 w-4 mr-2" />
+            {isPending ? "Saving..." : "Save Prompt"}
+          </Button>
+
+          <Link
+            href={APP_ROUTES.CALL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={savedPrompt ? "" : "pointer-events-none"}
+          >
+            <Button
+              variant="outline"
+              disabled={!savedPrompt}
+              className="cursor-pointer disabled:cursor-not-allowed hover:bg-[oklch(0.88_0.018_120)] hover:text-[oklch(0.28_0.025_120)] dark:hover:bg-[oklch(0.32_0.022_130)] dark:hover:text-[oklch(0.92_0.008_125)]"
+            >
+              <Mic className="h-4 w-4 mr-2" />
+              Test Interview
+            </Button>
+          </Link>
+
+          {saveStatus === "success" && (
+            <span className="text-green-600 text-sm font-medium">
+              ✓ Saved successfully
+            </span>
+          )}
+
+          {saveStatus === "error" && (
+            <span className="text-destructive text-sm font-medium">
+              ✗ Failed to save
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -57,12 +57,18 @@ export default function Page() {
   const { token, roomInstance } = useRoom({ room, name });
 
   if (token === "") {
-    return <div>Getting token...</div>;
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-foreground flex items-center gap-2">
+          <div className="animate-pulse">Securely connecting...</div>
+        </div>
+      </div>
+    );
   }
 
   return (
     <RoomContext.Provider value={roomInstance}>
-      <div data-lk-theme="default" style={{ height: "100dvh" }}>
+      <div data-lk-theme="default" style={{ height: "100dvh" }} className="bg-background">
         <MyVideoConference />
         <RoomAudioRenderer />
         <ControlBar />

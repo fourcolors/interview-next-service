@@ -77,6 +77,7 @@ export const API_QUERY_PARAMS = {
  * router.push(APP_ROUTES.CALL)
  */
 export const APP_ROUTES = {
+  HOME: '/',
   QUESTIONNAIRE_BUILDER: '/questionnaire-prompt-builder',
   CALL: '/call',
 } as const;
