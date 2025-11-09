@@ -11,6 +11,7 @@ interface ServerEnv {
   LIVEKIT_API_KEY: string;
   LIVEKIT_API_SECRET: string;
   OPENAI_API_KEY?: string;
+  NEXT_PUBLIC_BASE_URL: string;
 }
 
 function validateServerEnv(): ServerEnv {
@@ -40,6 +41,7 @@ function validateServerEnv(): ServerEnv {
     LIVEKIT_API_KEY: process.env.LIVEKIT_API_KEY!,
     LIVEKIT_API_SECRET: process.env.LIVEKIT_API_SECRET!,
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
+    NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000',
   };
 }
 
