@@ -8,50 +8,15 @@ import {
   useTracks,
   RoomContext,
 } from "@livekit/components-react";
-import { Room, Track } from "livekit-client";
+import { Track } from "livekit-client";
 import "@livekit/components-styles";
-import { useEffect, useState } from "react";
-import { publicEnv } from "@/lib/public-env";
+import { useRoom } from "@/hooks/useRoom";
 
 export default function Page() {
   // TODO: get user input for room and name
   const room = "quickstart-room";
   const name = "quickstart-user";
-  const [token, setToken] = useState("");
-  const [roomInstance] = useState(
-    () =>
-      new Room({
-        // Optimize video quality for each participant's screen
-        adaptiveStream: true,
-        // Enable automatic audio/video quality optimization
-        dynacast: true,
-      }),
-  );
-
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      try {
-        const resp = await fetch(`/api/token?room=${room}&username=${name}`);
-        const data = await resp.json();
-        if (!mounted) return;
-        if (data.token) {
-          await roomInstance.connect(
-            publicEnv.NEXT_PUBLIC_LIVEKIT_URL,
-            data.token,
-          );
-          setToken(data.token);
-        }
-      } catch (e) {
-        console.error(e);
-      }
-    })();
-
-    return () => {
-      mounted = false;
-      roomInstance.disconnect();
-    };
-  }, [roomInstance]);
+  const { token, roomInstance } = useRoom({ room, name });
 
   if (token === "") {
     return <div>Getting token...</div>;
