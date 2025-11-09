@@ -1,8 +1,34 @@
+/**
+ * Home Page - Application Entry Point
+ *
+ * This is the landing page for the Interview AI Service application, providing
+ * navigation to two main user flows:
+ *
+ * 1. Interview Builder - For interviewers to create/edit prompts that the AI will use
+ * 2. Join Interview - For interviewees to start an AI-conducted interview call
+ *
+ * User Experience:
+ * - Displays a centered card with a clean, welcoming interface
+ * - Two prominent action cards guide users to their respective workflows
+ * - Uses shadcn/ui components for consistent styling
+ *
+ * Dependencies:
+ * - Next.js Link for client-side navigation
+ * - shadcn/ui components (Button, Card)
+ * - APP_ROUTES constants for type-safe routing
+ */
+
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { APP_ROUTES } from "@/lib/constants";
 
+/**
+ * Home Component
+ *
+ * Renders the landing page with navigation options to both main application flows.
+ * This is a server component (default in Next.js App Router).
+ */
 export default function Home() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center px-4">

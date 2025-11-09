@@ -1,3 +1,28 @@
+/**
+ * LiveKit Access Token API Route
+ *
+ * This endpoint generates LiveKit access tokens for clients to join interview rooms.
+ * It is called by the /call page to authenticate users before establishing a WebSocket
+ * connection to the LiveKit server.
+ *
+ * Key responsibilities:
+ * - Validates required query parameters (room name and username)
+ * - Generates signed JWT tokens using LiveKit server SDK
+ * - Applies room-specific grants (join, room creation, agent permissions)
+ *
+ * Dependencies:
+ * - LiveKit server SDK for token generation
+ * - Environment variables: LIVEKIT_API_KEY, LIVEKIT_API_SECRET, LIVEKIT_URL
+ *
+ * Security considerations:
+ * - Tokens are never cached (revalidate = 0)
+ * - Responses include Cache-Control: no-store header
+ * - API credentials are validated before token generation
+ * - Generated tokens grant specific permissions defined in LIVEKIT_TOKEN_GRANTS
+ *
+ * @module api/token
+ */
+
 import { NextRequest, NextResponse } from "next/server";
 import { AccessToken } from "livekit-server-sdk";
 import {
@@ -8,9 +33,23 @@ import {
   NEXT_CONFIG,
 } from "@/lib/constants";
 
-// Do not cache endpoint result
 export const revalidate = NEXT_CONFIG.REVALIDATE_NEVER;
 
+/**
+ * Generates a LiveKit access token for a client to join a specific room.
+ *
+ * Required query parameters:
+ * - room: The LiveKit room name to join
+ * - username: The participant's identity/display name
+ *
+ * Response format:
+ * Success (200): { token: string }
+ * Error (400): { error: string } - Missing or invalid parameters
+ * Error (500): { error: string } - Server misconfiguration (missing env vars)
+ *
+ * @param req - Next.js request object containing query parameters
+ * @returns JSON response with token or error message
+ */
 export async function GET(req: NextRequest) {
   const room = req.nextUrl.searchParams.get(API_QUERY_PARAMS.ROOM);
   const username = req.nextUrl.searchParams.get(API_QUERY_PARAMS.USERNAME);
