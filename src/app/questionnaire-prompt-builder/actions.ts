@@ -2,11 +2,12 @@
 
 import type { Prompt } from "@/lib/storage";
 import { env } from "@/lib/env";
+import { revalidatePath } from "next/cache";
 
 /**
- * Loads the current prompt
+ * Loads the current prompt - can be called from Server Components
  */
-export async function getPrompt(): Promise<{ prompt: string }> {
+export async function getPrompt(): Promise<{ prompt: string } | null> {
   try {
     const response = await fetch(
       `${env.NEXT_PUBLIC_BASE_URL}/api/questionnaire-prompt-builder`,
@@ -17,20 +18,20 @@ export async function getPrompt(): Promise<{ prompt: string }> {
     );
 
     if (!response.ok) {
-      const error = await response.json();
-      throw new Error(error.error || "Failed to load prompt");
+      // Return null if no prompts available instead of throwing
+      return null;
     }
 
     const data = await response.json();
     return data;
   } catch (error) {
     console.error("Error loading prompt:", error);
-    throw new Error("Failed to load prompt");
+    return null;
   }
 }
 
 /**
- * Creates a new prompt
+ * Creates a new prompt and revalidates the page
  */
 export async function createPrompt(promptText: string): Promise<Prompt> {
   try {
@@ -55,6 +56,10 @@ export async function createPrompt(promptText: string): Promise<Prompt> {
     }
 
     const data = await response.json();
+
+    // Revalidate the page to reflect the new data
+    revalidatePath("/questionnaire-prompt-builder");
+
     return data;
   } catch (error) {
     console.error("Error creating prompt:", error);
