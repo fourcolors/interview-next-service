@@ -67,7 +67,7 @@ export default function Home() {
                 size="lg"
                 className="text-lg px-8 py-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 cursor-pointer"
               >
-                Create your first interview
+                Create Your First Interview
               </Button>
             </Link>
           </div>

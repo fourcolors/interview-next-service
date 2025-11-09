@@ -106,9 +106,9 @@ export function PromptForm({ initialPrompt }: PromptFormProps) {
             variant="ghost"
             size="icon"
             onClick={() => router.push(APP_ROUTES.HOME)}
-            className="hover:bg-muted/50 transition-colors"
+            className="cursor-pointer hover:bg-muted/50 transition-colors group"
           >
-            <ArrowLeft className="h-5 w-5" />
+            <ArrowLeft className="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-1" />
           </Button>
         </div>
 
@@ -150,9 +150,9 @@ export function PromptForm({ initialPrompt }: PromptFormProps) {
           <Button
             onClick={handleSave}
             disabled={isPending || !prompt.trim() || !hasChanged}
-            className="cursor-pointer disabled:cursor-not-allowed"
+            className="cursor-pointer disabled:cursor-not-allowed group"
           >
-            <Save className="h-4 w-4 mr-2" />
+            <Save className="h-4 w-4 mr-2 transition-transform duration-300 group-hover:-translate-y-[1px] group-hover:translate-x-[1px]" />
             {isPending ? "Saving..." : "Save Prompt"}
           </Button>
 
@@ -165,9 +165,9 @@ export function PromptForm({ initialPrompt }: PromptFormProps) {
             <Button
               variant="outline"
               disabled={!savedPrompt}
-              className="cursor-pointer disabled:cursor-not-allowed hover:bg-[oklch(0.88_0.018_120)] hover:text-[oklch(0.28_0.025_120)] dark:hover:bg-[oklch(0.32_0.022_130)] dark:hover:text-[oklch(0.92_0.008_125)]"
+              className="cursor-pointer disabled:cursor-not-allowed hover:bg-[oklch(0.88_0.018_120)] hover:text-[oklch(0.28_0.025_120)] dark:hover:bg-[oklch(0.32_0.022_130)] dark:hover:text-[oklch(0.92_0.008_125)] group"
             >
-              <Mic className="h-4 w-4 mr-2" />
+              <Mic className="h-4 w-4 mr-2 transition-transform duration-300 group-hover:-translate-y-[1px] group-hover:translate-x-[1px]" />
               Test Interview
             </Button>
           </Link>
