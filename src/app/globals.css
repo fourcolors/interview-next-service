@@ -1,26 +1,144 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.625rem;
+  /* Subtle earth tone palette - Light mode */
+  /* Nearly neutral with just a hint of warmth */
+  --background: oklch(0.99 0.002 65);
+  --foreground: oklch(0.20 0.008 55);
+  /* Cards - barely perceptible warmth */
+  --card: oklch(1 0.001 70);
+  --card-foreground: oklch(0.20 0.008 55);
+  --popover: oklch(1 0.001 70);
+  --popover-foreground: oklch(0.20 0.008 55);
+  /* Primary - Subtle warm gray-brown */
+  --primary: oklch(0.25 0.015 55);
+  --primary-foreground: oklch(0.98 0.002 65);
+  /* Secondary - Very light warm gray */
+  --secondary: oklch(0.94 0.008 65);
+  --secondary-foreground: oklch(0.25 0.015 55);
+  /* Muted - Hint of sage */
+  --muted: oklch(0.95 0.005 125);
+  --muted-foreground: oklch(0.50 0.012 120);
+  /* Accent - Very subtle terracotta */
+  --accent: oklch(0.94 0.012 40);
+  --accent-foreground: oklch(0.25 0.018 40);
+  /* Destructive - Muted red with warmth */
+  --destructive: oklch(0.55 0.15 25);
+  /* Borders - Barely warm gray */
+  --border: oklch(0.90 0.005 60);
+  --input: oklch(0.92 0.005 60);
+  --ring: oklch(0.50 0.015 55);
+  /* Chart colors - More subtle earth tones */
+  --chart-1: oklch(0.65 0.08 35);   /* Subtle terracotta */
+  --chart-2: oklch(0.60 0.06 120);  /* Muted sage */
+  --chart-3: oklch(0.55 0.08 55);   /* Warm neutral */
+  --chart-4: oklch(0.72 0.06 80);   /* Light ochre */
+  --chart-5: oklch(0.50 0.05 150);  /* Muted green */
+  /* Sidebar - Nearly neutral warm */
+  --sidebar: oklch(0.98 0.002 65);
+  --sidebar-foreground: oklch(0.25 0.008 55);
+  --sidebar-primary: oklch(0.25 0.015 55);
+  --sidebar-primary-foreground: oklch(0.98 0.002 65);
+  --sidebar-accent: oklch(0.94 0.008 65);
+  --sidebar-accent-foreground: oklch(0.25 0.015 55);
+  --sidebar-border: oklch(0.90 0.005 60);
+  --sidebar-ring: oklch(0.50 0.015 55);
+}
+
+.dark {
+  /* Subtle earth tone palette - Dark mode */
+  /* Nearly neutral dark with hint of warmth */
+  --background: oklch(0.16 0.005 50);
+  --foreground: oklch(0.96 0.002 70);
+  /* Cards - barely warmer than background */
+  --card: oklch(0.20 0.005 50);
+  --card-foreground: oklch(0.96 0.002 70);
+  --popover: oklch(0.20 0.005 50);
+  --popover-foreground: oklch(0.96 0.002 70);
+  /* Primary - Light with subtle warmth */
+  --primary: oklch(0.88 0.015 50);
+  --primary-foreground: oklch(0.20 0.008 55);
+  /* Secondary - Subtle warm mid-tone */
+  --secondary: oklch(0.28 0.008 55);
+  --secondary-foreground: oklch(0.96 0.002 70);
+  /* Muted - Hint of cool sage */
+  --muted: oklch(0.28 0.005 120);
+  --muted-foreground: oklch(0.68 0.008 125);
+  /* Accent - Very subtle terracotta */
+  --accent: oklch(0.32 0.018 35);
+  --accent-foreground: oklch(0.96 0.005 40);
+  /* Destructive - Muted red */
+  --destructive: oklch(0.60 0.13 25);
+  /* Borders - Subtle warm with transparency */
+  --border: oklch(0.96 0.002 65 / 10%);
+  --input: oklch(0.96 0.002 65 / 15%);
+  --ring: oklch(0.60 0.015 55);
+  /* Chart colors - Subtle earth tones for dark mode */
+  --chart-1: oklch(0.58 0.08 35);   /* Muted terracotta */
+  --chart-2: oklch(0.55 0.06 125);  /* Muted sage */
+  --chart-3: oklch(0.68 0.06 55);   /* Warm neutral */
+  --chart-4: oklch(0.65 0.06 80);   /* Subtle ochre */
+  --chart-5: oklch(0.48 0.05 145);  /* Muted green */
+  /* Sidebar - Nearly neutral dark */
+  --sidebar: oklch(0.20 0.005 50);
+  --sidebar-foreground: oklch(0.96 0.002 70);
+  --sidebar-primary: oklch(0.88 0.015 50);
+  --sidebar-primary-foreground: oklch(0.20 0.008 55);
+  --sidebar-accent: oklch(0.28 0.008 55);
+  --sidebar-accent-foreground: oklch(0.96 0.002 70);
+  --sidebar-border: oklch(0.96 0.002 65 / 10%);
+  --sidebar-ring: oklch(0.60 0.015 55);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+  }
 }
