@@ -3,6 +3,12 @@
 import type { Prompt } from "@/lib/storage";
 import { env } from "@/lib/env";
 import { revalidatePath } from "next/cache";
+import {
+  API_ROUTES,
+  APP_ROUTES,
+  ERROR_MESSAGES,
+  STORAGE_DEFAULTS,
+} from "@/lib/constants";
 
 /**
  * Loads the current prompt - can be called from Server Components
@@ -10,7 +16,7 @@ import { revalidatePath } from "next/cache";
 export async function getPrompt(): Promise<{ prompt: string } | null> {
   try {
     const response = await fetch(
-      `${env.NEXT_PUBLIC_BASE_URL}/api/questionnaire-prompt-builder`,
+      `${env.NEXT_PUBLIC_BASE_URL}${API_ROUTES.QUESTIONNAIRE_PROMPT_BUILDER}`,
       {
         method: "GET",
         cache: "no-store",
@@ -25,7 +31,7 @@ export async function getPrompt(): Promise<{ prompt: string } | null> {
     const data = await response.json();
     return data;
   } catch (error) {
-    console.error("Error loading prompt:", error);
+    console.error(ERROR_MESSAGES.LOAD_PROMPT_ERROR, error);
     return null;
   }
 }
@@ -36,14 +42,14 @@ export async function getPrompt(): Promise<{ prompt: string } | null> {
 export async function createPrompt(promptText: string): Promise<Prompt> {
   try {
     const response = await fetch(
-      `${env.NEXT_PUBLIC_BASE_URL}/api/questionnaire-prompt-builder`,
+      `${env.NEXT_PUBLIC_BASE_URL}${API_ROUTES.QUESTIONNAIRE_PROMPT_BUILDER}`,
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          id: `prompt-${Date.now()}`,
+          id: `${STORAGE_DEFAULTS.PROMPT_ID_PREFIX}${Date.now()}`,
           prompt: promptText,
         }),
         cache: "no-store",
@@ -52,17 +58,17 @@ export async function createPrompt(promptText: string): Promise<Prompt> {
 
     if (!response.ok) {
       const error = await response.json();
-      throw new Error(error.error || "Failed to create prompt");
+      throw new Error(error.error || ERROR_MESSAGES.CREATE_PROMPT_ERROR);
     }
 
     const data = await response.json();
 
     // Revalidate the page to reflect the new data
-    revalidatePath("/questionnaire-prompt-builder");
+    revalidatePath(APP_ROUTES.QUESTIONNAIRE_BUILDER);
 
     return data;
   } catch (error) {
-    console.error("Error creating prompt:", error);
-    throw new Error("Failed to create prompt");
+    console.error(ERROR_MESSAGES.SAVE_PROMPT_ERROR, error);
+    throw new Error(ERROR_MESSAGES.CREATE_PROMPT_ERROR);
   }
 }

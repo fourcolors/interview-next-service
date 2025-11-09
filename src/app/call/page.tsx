@@ -11,10 +11,11 @@ import {
 import { Track } from "livekit-client";
 import "@livekit/components-styles";
 import { useRoom } from "@/hooks/useRoom";
+import { LIVEKIT_DEFAULTS } from "@/lib/constants";
 
 export default function Page() {
-  const room = "quickstart-room";
-  const name = "quickstart-user";
+  const room = LIVEKIT_DEFAULTS.ROOM_NAME;
+  const name = LIVEKIT_DEFAULTS.USER_NAME;
   const { token, roomInstance } = useRoom({ room, name });
 
   if (token === "") {

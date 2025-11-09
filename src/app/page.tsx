@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { APP_ROUTES } from "@/lib/constants";
 
 export default function Home() {
   return (
@@ -22,7 +23,7 @@ export default function Home() {
               <p className="text-muted-foreground">
                 For interviewers: Create and save interview prompts that the AI agent will use to conduct interviews.
               </p>
-              <Link href="/questionnaire-prompt-builder">
+              <Link href={APP_ROUTES.QUESTIONNAIRE_BUILDER}>
                 <Button className="w-full">Go to Builder</Button>
               </Link>
             </div>
@@ -32,7 +33,7 @@ export default function Home() {
               <p className="text-muted-foreground">
                 For interviewees: Start a LiveKit call session with the AI interviewer.
               </p>
-              <Link href="/call">
+              <Link href={APP_ROUTES.CALL}>
                 <Button className="w-full">Join Call</Button>
               </Link>
             </div>

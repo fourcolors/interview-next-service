@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { createPrompt } from "./actions";
+import { APP_ROUTES, TIMEOUTS } from "@/lib/constants";
 
 interface PromptFormProps {
   initialPrompt: string;
@@ -34,7 +35,7 @@ export function PromptForm({ initialPrompt }: PromptFormProps) {
         setSavedPrompt(prompt);
         // Refresh the page to get updated data from the server
         router.refresh();
-        setTimeout(() => setSaveStatus("idle"), 3000);
+        setTimeout(() => setSaveStatus("idle"), TIMEOUTS.SAVE_STATUS_RESET);
       } catch (error) {
         console.error("Error saving prompt:", error);
         setSaveStatus("error");
@@ -88,7 +89,7 @@ export function PromptForm({ initialPrompt }: PromptFormProps) {
 
               <Button
                 variant="outline"
-                onClick={() => router.push("/call")}
+                onClick={() => router.push(APP_ROUTES.CALL)}
                 disabled={!savedPrompt}
               >
                 Test Interview

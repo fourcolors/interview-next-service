@@ -1,6 +1,7 @@
 import { Room } from "livekit-client";
 import { useEffect, useState } from "react";
 import { publicEnv } from "@/lib/public-env";
+import { buildTokenUrl } from "@/lib/urls";
 
 interface UseRoomOptions {
   room: string;
@@ -28,7 +29,7 @@ export function useRoom({ room, name }: UseRoomOptions): UseRoomReturn {
     let mounted = true;
     (async () => {
       try {
-        const resp = await fetch(`/api/token?room=${room}&username=${name}`);
+        const resp = await fetch(buildTokenUrl(room, name));
         const data = await resp.json();
         if (!mounted) return;
         if (data.token) {

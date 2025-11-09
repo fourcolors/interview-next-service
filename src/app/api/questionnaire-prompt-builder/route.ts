@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { CreatePromptRequest, Prompt } from "@/lib/storage";
 import { prompts } from "@/lib/storage";
+import { HTTP_STATUS, ERROR_MESSAGES } from "@/lib/constants";
 
 // Returns the last prompt created
 export async function GET() {
@@ -8,8 +9,8 @@ export async function GET() {
 
   if (!lastPrompt) {
     return NextResponse.json(
-      { error: "No prompts available" },
-      { status: 404 },
+      { error: ERROR_MESSAGES.NO_PROMPTS },
+      { status: HTTP_STATUS.NOT_FOUND },
     );
   }
 
@@ -24,15 +25,15 @@ export async function POST(request: Request) {
 
     if (!body.id || typeof body.id !== "string") {
       return NextResponse.json(
-        { error: "Invalid or missing id" },
-        { status: 400 },
+        { error: ERROR_MESSAGES.INVALID_ID },
+        { status: HTTP_STATUS.BAD_REQUEST },
       );
     }
 
     if (!body.prompt || typeof body.prompt !== "string") {
       return NextResponse.json(
-        { error: "Invalid or missing prompt" },
-        { status: 400 },
+        { error: ERROR_MESSAGES.INVALID_PROMPT },
+        { status: HTTP_STATUS.BAD_REQUEST },
       );
     }
 
@@ -44,11 +45,11 @@ export async function POST(request: Request) {
 
     prompts.push(newPrompt);
 
-    return NextResponse.json(newPrompt, { status: 201 });
+    return NextResponse.json(newPrompt, { status: HTTP_STATUS.CREATED });
   } catch (error) {
     return NextResponse.json(
-      { error: "Failed to parse request body" },
-      { status: 400 },
+      { error: ERROR_MESSAGES.PARSE_ERROR },
+      { status: HTTP_STATUS.BAD_REQUEST },
     );
   }
 }

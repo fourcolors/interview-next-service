@@ -1,3 +1,5 @@
+import { STORAGE_DEFAULTS } from "./constants";
+
 export type Prompt = {
   id: string;
   prompt: string;
@@ -12,7 +14,7 @@ export type CreatePromptRequest = {
 // In-memory storage with default prompt
 export const prompts: Prompt[] = [
   {
-    id: "default",
+    id: STORAGE_DEFAULTS.DEFAULT_PROMPT_ID,
     prompt: `You are conducting a product discovery interview about a barbershop scheduling application.
 
 Your role is to be a friendly, curious product researcher who wants to deeply understand the interviewee's experiences with booking barbershop appointments.
