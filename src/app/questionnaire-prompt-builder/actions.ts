@@ -1,30 +1,5 @@
 /**
- * Questionnaire Prompt Builder - Server Actions
- *
- * This module provides server-side functions for managing interview prompts.
- * These functions run exclusively on the server and can be called from both
- * server components and client components.
- *
- * Available Actions:
- * - getPrompt() - Fetches the current prompt from storage
- * - createPrompt() - Saves a new prompt and revalidates the page cache
- *
- * Architecture:
- * - Uses fetch to call internal API routes (/api/questionnaire-prompt-builder)
- * - Handles errors gracefully by returning null or throwing descriptive errors
- * - Integrates with Next.js cache revalidation for fresh data
- *
- * Data Flow:
- * 1. Server Component calls getPrompt() on initial load
- * 2. Client Component displays form with fetched prompt
- * 3. User edits and saves via createPrompt()
- * 4. revalidatePath() clears cache for the builder page
- * 5. Router refresh in client re-fetches via getPrompt()
- *
- * Dependencies:
- * - env.NEXT_PUBLIC_BASE_URL - Base URL for internal API calls
- * - API_ROUTES constants - Type-safe route paths
- * - Prompt type from storage module
+ * Server actions for fetching and creating interview prompts.
  */
 
 "use server";
@@ -39,19 +14,6 @@ import {
   STORAGE_DEFAULTS,
 } from "@/lib/constants";
 
-/**
- * Get Prompt
- *
- * Fetches the current interview prompt from storage via the API route.
- * Can be called from server components during page rendering.
- *
- * @returns Promise resolving to prompt object or null if none exists or on error
- *
- * Error Handling:
- * - Returns null instead of throwing to allow graceful empty state
- * - Logs errors for debugging
- * - Uses cache: 'no-store' to ensure fresh data
- */
 export async function getPrompt(): Promise<{ prompt: string } | null> {
   try {
     const response = await fetch(
@@ -74,26 +36,6 @@ export async function getPrompt(): Promise<{ prompt: string } | null> {
   }
 }
 
-/**
- * Create Prompt
- *
- * Saves a new interview prompt to storage via the API route.
- * Called from client component when user saves the form.
- *
- * @param promptText - The interview prompt text to save
- * @returns Promise resolving to the saved Prompt object
- * @throws Error if the save operation fails
- *
- * Behavior:
- * - Generates unique ID using timestamp prefix
- * - Posts prompt to API with cache: 'no-store'
- * - Revalidates the builder page to clear Next.js cache
- * - Throws descriptive error on failure
- *
- * Cache Strategy:
- * - revalidatePath() ensures next page visit fetches fresh data
- * - Combined with router.refresh() in client for immediate UI update
- */
 export async function createPrompt(promptText: string): Promise<Prompt> {
   try {
     const response = await fetch(

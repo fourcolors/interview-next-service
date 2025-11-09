@@ -43,7 +43,6 @@ export default function Home() {
             </h1>
             <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 font-light max-w-2xl mx-auto">
               Craft thoughtful interview prompts and let AI handle the conversation.
-              It's like having a co-pilot for your hiring process.
             </p>
           </div>
 
