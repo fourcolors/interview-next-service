@@ -20,19 +20,17 @@
  * Dependencies:
  * - getPrompt() - Server action that fetches prompt from API
  * - PromptForm - Client component with form state and save functionality
- * - NEXT_CONFIG.DYNAMIC_FORCE - Constant for 'force-dynamic' export config
  */
 
 import { getPrompt } from "./actions";
 import { PromptForm } from "./prompt-form";
-import { NEXT_CONFIG } from "@/lib/constants";
 
 /**
  * Dynamic rendering configuration
  * Forces this page to be dynamically rendered on each request rather than
  * statically generated at build time, ensuring fresh prompt data
  */
-export const dynamic = NEXT_CONFIG.DYNAMIC_FORCE;
+export const dynamic = 'force-dynamic';
 
 /**
  * QuestionnairePromptBuilder Component
