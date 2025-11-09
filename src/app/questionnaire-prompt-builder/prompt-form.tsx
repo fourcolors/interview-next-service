@@ -103,7 +103,7 @@ export function PromptForm({ initialPrompt }: PromptFormProps) {
             disabled={isPending || !prompt.trim() || !hasChanged}
             className="cursor-pointer disabled:cursor-not-allowed group"
           >
-            <Save className="h-4 w-4 mr-2 transition-transform duration-300 group-hover:-translate-y-[1px] group-hover:translate-x-[1px]" />
+            <Save className="h-4 w-4 mr-2" />
             {isPending ? "Saving..." : "Save Prompt"}
           </Button>
 
