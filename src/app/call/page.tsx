@@ -11,6 +11,7 @@ import {
 import { Room, Track } from "livekit-client";
 import "@livekit/components-styles";
 import { useEffect, useState } from "react";
+import { publicEnv } from "@/lib/public-env";
 
 export default function Page() {
   // TODO: get user input for room and name
@@ -37,7 +38,7 @@ export default function Page() {
         if (data.token) {
           setToken(data.token);
           await roomInstance.connect(
-            process.env.NEXT_PUBLIC_LIVEKIT_URL,
+            publicEnv.NEXT_PUBLIC_LIVEKIT_URL,
             data.token,
           );
         }
