@@ -36,11 +36,11 @@ export default function Page() {
         const data = await resp.json();
         if (!mounted) return;
         if (data.token) {
-          setToken(data.token);
           await roomInstance.connect(
             publicEnv.NEXT_PUBLIC_LIVEKIT_URL,
             data.token,
           );
+          setToken(data.token);
         }
       } catch (e) {
         console.error(e);
