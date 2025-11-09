@@ -1,5 +1,20 @@
 import { NextResponse } from "next/server";
 
+// Types
+type Prompt = {
+  id: string;
+  prompt: string;
+  createdAt: Date;
+};
+
+type CreatePromptRequest = {
+  id: string;
+  prompt: string;
+};
+
+// In-memory storage
+const prompts: Prompt[] = [];
+
 // Adding a basic prompt to test out the full flow before working on the UI
 export async function GET() {
   return NextResponse.json({
@@ -55,4 +70,42 @@ After 8-12 minutes or when you've covered all areas, thank them warmly and ask i
 
 Keep the interview to approximately 10 minutes total.`,
   });
+}
+
+export async function POST(request: Request) {
+  try {
+    const body = (await request.json()) as CreatePromptRequest;
+
+    // Validate request body
+    if (!body.id || typeof body.id !== "string") {
+      return NextResponse.json(
+        { error: "Invalid or missing id" },
+        { status: 400 },
+      );
+    }
+
+    if (!body.prompt || typeof body.prompt !== "string") {
+      return NextResponse.json(
+        { error: "Invalid or missing prompt" },
+        { status: 400 },
+      );
+    }
+
+    // Create prompt with createdAt timestamp
+    const newPrompt: Prompt = {
+      id: body.id,
+      prompt: body.prompt,
+      createdAt: new Date(),
+    };
+
+    // Add to in-memory storage
+    prompts.push(newPrompt);
+
+    return NextResponse.json(newPrompt, { status: 201 });
+  } catch (error) {
+    return NextResponse.json(
+      { error: "Failed to parse request body" },
+      { status: 400 },
+    );
+  }
 }
