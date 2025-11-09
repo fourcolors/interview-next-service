@@ -1,4 +1,3 @@
-// Types
 export type Prompt = {
   id: string;
   prompt: string;

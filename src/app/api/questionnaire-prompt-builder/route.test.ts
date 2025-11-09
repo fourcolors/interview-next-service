@@ -99,7 +99,6 @@ describe("POST /api/questionnaire-prompt-builder", () => {
   });
 
   it("should create a prompt and retrieve it as the last prompt via GET", async () => {
-    // Step 1: Create a new prompt
     const requestBody = {
       id: "integration-test-prompt",
       prompt: "This is an integration test prompt for GET/POST flow",
@@ -121,11 +120,9 @@ describe("POST /api/questionnaire-prompt-builder", () => {
     expect(createdPrompt.id).toBe(requestBody.id);
     expect(createdPrompt.prompt).toBe(requestBody.prompt);
 
-    // Step 2: Get the last prompt (which should be the one we just created)
     const getResponse = await GET();
     const getData = await getResponse.json();
 
-    // Step 3: Verify GET correctly retrieved the last created prompt
     expect(getResponse.status).toBe(200);
     expect(getData).toHaveProperty("prompt");
     expect(getData.prompt).toBe(requestBody.prompt);

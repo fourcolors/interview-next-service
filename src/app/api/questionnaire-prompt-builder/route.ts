@@ -4,7 +4,6 @@ import { prompts } from "@/lib/storage";
 
 // Returns the last prompt created
 export async function GET() {
-  // Get the last prompt in the list
   const lastPrompt = prompts[prompts.length - 1];
 
   if (!lastPrompt) {
@@ -23,7 +22,6 @@ export async function POST(request: Request) {
   try {
     const body = (await request.json()) as CreatePromptRequest;
 
-    // Validate request body
     if (!body.id || typeof body.id !== "string") {
       return NextResponse.json(
         { error: "Invalid or missing id" },
@@ -38,14 +36,12 @@ export async function POST(request: Request) {
       );
     }
 
-    // Create prompt with createdAt timestamp
     const newPrompt: Prompt = {
       id: body.id,
       prompt: body.prompt,
       createdAt: new Date(),
     };
 
-    // Add to in-memory storage
     prompts.push(newPrompt);
 
     return NextResponse.json(newPrompt, { status: 201 });

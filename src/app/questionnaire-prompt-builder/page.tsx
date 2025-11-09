@@ -5,7 +5,6 @@ import { PromptForm } from "./prompt-form";
 export const dynamic = "force-dynamic";
 
 export default async function QuestionnairePromptBuilder() {
-  // Fetch data on the server - no useEffect needed!
   const data = await getPrompt();
   const initialPrompt = data?.prompt || "";
 
